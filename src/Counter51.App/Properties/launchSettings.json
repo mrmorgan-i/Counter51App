@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Counter51.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Counter51.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
+
