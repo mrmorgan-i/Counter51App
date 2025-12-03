@@ -109,12 +109,42 @@ public partial class App : Application
             await InitializeDatabaseAsync();
 
             _window = new MainWindow();
+            
+            // Apply saved theme
+            await ApplySavedThemeAsync();
+            
             _window.Activate();
         }
         catch (Exception ex)
         {
             Log.Fatal(ex, "Failed to launch application");
             throw;
+        }
+    }
+
+    private async Task ApplySavedThemeAsync()
+    {
+        try
+        {
+            using var scope = Services.CreateScope();
+            var settingsService = scope.ServiceProvider.GetRequiredService<ISettingsService>();
+            var settings = await settingsService.LoadAsync();
+            
+            if (_window?.Content is not FrameworkElement rootElement) return;
+
+            var theme = settings.Theme ?? "System";
+            var requestedTheme = theme switch
+            {
+                "Dark" => ElementTheme.Dark,
+                "Light" => ElementTheme.Light,
+                _ => ElementTheme.Default
+            };
+
+            rootElement.RequestedTheme = requestedTheme;
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "Failed to apply saved theme");
         }
     }
 

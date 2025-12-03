@@ -24,5 +24,7 @@ public class AppSettings
     public string DefaultCurrency { get; set; } = CounterConstants.DefaultCurrency;
 
     public bool ShowDebugMessages { get; set; } = false;
+
+    public string Theme { get; set; } = "System";
 }
 

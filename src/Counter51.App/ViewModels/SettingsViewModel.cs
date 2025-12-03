@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Counter51.Core.Interfaces;
 using Counter51.Core.Models;
+using Microsoft.UI.Xaml;
 using Serilog;
 using Windows.Storage.Pickers;
 
@@ -59,6 +60,9 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private bool _showDebugMessages;
 
+    [ObservableProperty]
+    private string _theme = "System";
+
     public SettingsViewModel(ISettingsService settingsService)
     {
         _settingsService = settingsService;
@@ -82,6 +86,7 @@ public partial class SettingsViewModel : ObservableObject
             ConcurrentVendors = settings.ConcurrentVendors;
             ConcurrentReports = settings.ConcurrentReports;
             ShowDebugMessages = settings.ShowDebugMessages;
+            Theme = settings.Theme ?? "System";
 
             var appData = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -138,10 +143,12 @@ public partial class SettingsViewModel : ObservableObject
                 DefaultCurrency = DefaultCurrency,
                 ConcurrentVendors = ConcurrentVendors,
                 ConcurrentReports = ConcurrentReports,
-                ShowDebugMessages = ShowDebugMessages
+                ShowDebugMessages = ShowDebugMessages,
+                Theme = Theme
             };
 
             await _settingsService.SaveAsync(settings);
+            ApplyTheme(Theme);
             Status = "Settings saved";
             Log.Information("Settings saved");
         }
@@ -247,6 +254,27 @@ public partial class SettingsViewModel : ObservableObject
         ConcurrentVendors = defaults.ConcurrentVendors;
         ConcurrentReports = defaults.ConcurrentReports;
         ShowDebugMessages = defaults.ShowDebugMessages;
+        Theme = defaults.Theme ?? "System";
         Status = "Settings reset to defaults (click Save to apply)";
+    }
+
+    partial void OnThemeChanged(string value)
+    {
+        ApplyTheme(value);
+    }
+
+    private static void ApplyTheme(string theme)
+    {
+        var window = App.Current.MainWindow;
+        if (window?.Content is not FrameworkElement rootElement) return;
+
+        var requestedTheme = theme switch
+        {
+            "Dark" => ElementTheme.Dark,
+            "Light" => ElementTheme.Light,
+            _ => ElementTheme.Default
+        };
+
+        rootElement.RequestedTheme = requestedTheme;
     }
 }

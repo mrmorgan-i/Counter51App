@@ -178,6 +178,9 @@ DocProject/Help/html
 
 # Click-Once directory
 publish/
+# Publish output folders
+Counter 51 Program Files/
+*.zip
 
 # Publish Web Output
 *.[Pp]ublish.xml

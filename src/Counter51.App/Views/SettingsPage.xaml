@@ -51,6 +51,22 @@
                 </StackPanel>
             </Border>
 
+            <!-- Appearance -->
+            <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Appearance" Style="{StaticResource SubtitleTextBlockStyle}"/>
+
+                    <ComboBox Header="Theme" 
+                              SelectedValue="{x:Bind ViewModel.Theme, Mode=TwoWay}">
+                        <ComboBox.Items>
+                            <x:String>System</x:String>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                        </ComboBox.Items>
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
             <!-- SUSHI Settings -->
             <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel Spacing="16">
